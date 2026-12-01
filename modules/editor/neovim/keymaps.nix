@@ -3,7 +3,12 @@
   {
     mode = "n";
     key = "<leader>fe";
-    action = "<cmd>Explore<cr>";
+    action = "<cmd>Oil<cr>";
+  }
+  {
+    mode = "n";
+    key = "-";
+    action = "<cmd>Oil<cr>";
   }
   {
     mode = "n";
