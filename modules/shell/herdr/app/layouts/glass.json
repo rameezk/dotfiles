@@ -81,6 +81,7 @@
               }
             }
           ],
+          "background": "background",
           "border": {
             "width": 1,
             "color": "#c4a7e766"
@@ -130,7 +131,7 @@
                     "height": 30,
                     "position": "top"
                   },
-                  "background": "#00000000",
+                  "background": "background",
                   "border": {
                     "width": 2,
                     "color": "#c4a7e766"
