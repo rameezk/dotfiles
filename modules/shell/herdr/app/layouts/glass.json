@@ -141,6 +141,7 @@
                     "color": "accent"
                   },
                   "radius": 10,
+                  "veil": 0.25,
                   "gap": 8,
                   "lone": true
                 }
