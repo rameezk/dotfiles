@@ -193,6 +193,16 @@
           "size": {
             "px": 28
           }
+        },
+        {
+          "id": "space-return",
+          "type": "block",
+          "content": {
+            "mod": "space-return"
+          },
+          "size": {
+            "px": 0
+          }
         }
       ],
       "resizable": false

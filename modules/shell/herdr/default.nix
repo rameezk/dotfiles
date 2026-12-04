@@ -49,6 +49,8 @@ let
     "mods/beacon-prs/sort-priority.svg"
     "mods/beacon-prs/sort-newest.svg"
     "mods/beacon-prs/sort-oldest.svg"
+    "mods/space-return/main.js"
+    "mods/space-return/mod.json"
     "mods/toast-top/main.js"
     "mods/toast-top/mod.json"
     "mods/glass-tabs/main.js"
