@@ -7,15 +7,10 @@ rex.action{
   end,
 }
 
-rex.bind("cmd+enter", "client.window.fullscreen.toggle")
-
-rex.bind("cmd+w", "client.tab.close")
-rex.bind("shift+cmd+w", "pane.close")
-rex.bind("alt+cmd+]", "session.next")
-rex.bind("alt+cmd+[", "session.previous")
+rex.bind("alt+cmd+o", "client.navigate.back")
+rex.bind("alt+cmd+i", "client.navigate.forward")
 rex.bind("f2", "client.tab.rename")
 rex.bind("shift+f2", "session.rename")
-rex.bind("cmd+9", "client.tab.goto", { index = 9 })
 
 rex.bind("cmd+a", "pane.select_all")
 rex.bind("cmd+c", "pane.copy")
