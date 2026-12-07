@@ -8,6 +8,7 @@
   "keymapp"
   "obsidian"
   "proton-mail"
+  "rameezk/tap/rex"
   "slack"
   "todoist"
   "wezterm"

@@ -10,6 +10,7 @@
     ./fish
     ./tmux
     ./wezterm
+    ./rex
     ./starship
     ./herdr
   ];
@@ -91,6 +92,7 @@
     fish.enable = true;
     tmux.enable = true;
     terminal.wezterm.enable = true;
+    terminal.rex.enable = true;
     prompt.starship.enable = true;
 
     programs.direnv = {

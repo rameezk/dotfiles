@@ -35,6 +35,7 @@
   "proton-mail-bridge"
   "protonvpn"
   "readest"
+  "rameezk/tap/rex"
   "slack"
   "stats"
   "tailscale-app"

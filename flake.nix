@@ -175,7 +175,12 @@
                 "homebrew/homebrew-cask" = inputs.homebrew-cask;
                 "homebrew/homebrew-bundle" = inputs.homebrew-bundle;
                 "nikitabobko/homebrew-tap" = inputs.homebrew-nikitabobko-tap;
+                "rameezk/homebrew-tap" = "${./homebrew}";
               };
+              trust.casks = [
+                "nikitabobko/tap/aerospace"
+                "rameezk/tap/rex"
+              ];
               mutableTaps = false;
               autoMigrate = true;
             };
@@ -221,7 +226,12 @@
                   "homebrew/homebrew-cask" = inputs.homebrew-cask;
                   "homebrew/homebrew-bundle" = inputs.homebrew-bundle;
                   "nikitabobko/homebrew-tap" = inputs.homebrew-nikitabobko-tap;
+                  "rameezk/homebrew-tap" = "${./homebrew}";
                 };
+                trust.casks = [
+                  "nikitabobko/tap/aerospace"
+                  "rameezk/tap/rex"
+                ];
                 mutableTaps = false;
                 autoMigrate = true;
               };
