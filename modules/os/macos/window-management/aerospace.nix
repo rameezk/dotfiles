@@ -75,6 +75,51 @@ let
     fi
     exec "/Applications/Helium.app/Contents/MacOS/Helium" --profile-directory="$dir"
   '';
+
+  aerospace-center-toggle = pkgs.writeShellScriptBin "aerospace-center-toggle" ''
+    set -euo pipefail
+
+    aerospace=/opt/homebrew/bin/aerospace
+
+    layout=$("$aerospace" list-windows --focused --format '%{window-layout}')
+
+    if [ "$layout" = floating ]; then
+      exec "$aerospace" layout tiling
+    fi
+
+    "$aerospace" layout floating
+
+    exec /usr/bin/osascript -l JavaScript - > /dev/null <<'EOF'
+    ObjC.import("AppKit");
+    const maxWidth = 1920;
+    const gap = 10;
+    const proc = Application("System Events").processes.whose({ frontmost: true })[0];
+    const win = proc.windows[0];
+    const [wx, wy] = win.position();
+    const [ww, wh] = win.size();
+    const cx = wx + ww / 2;
+    const cy = wy + wh / 2;
+    const screens = $.NSScreen.screens;
+    const primaryHeight = screens.objectAtIndex(0).frame.size.height;
+    let target = null;
+    for (let i = 0; i < screens.count; i++) {
+      const s = screens.objectAtIndex(i);
+      const f = s.frame;
+      const top = primaryHeight - (f.origin.y + f.size.height);
+      if (cx >= f.origin.x && cx < f.origin.x + f.size.width && cy >= top && cy < top + f.size.height) {
+        target = s;
+        break;
+      }
+    }
+    if (!target) target = $.NSScreen.mainScreen;
+    const v = target.visibleFrame;
+    const vTop = primaryHeight - (v.origin.y + v.size.height);
+    const width = Math.min(maxWidth, v.size.width - 2 * gap);
+    const height = v.size.height - 2 * gap;
+    win.position = [Math.round(v.origin.x + (v.size.width - width) / 2), Math.round(vTop + gap)];
+    win.size = [Math.round(width), Math.round(height)];
+    EOF
+  '';
 in
 {
   options.macos.window-management.aerospace = {
@@ -82,7 +127,10 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = [ check-secure-input ];
+    home.packages = [
+      check-secure-input
+      aerospace-center-toggle
+    ];
 
     xdg.configFile."aerospace/aerospace.toml".text = # toml
       ''
@@ -159,6 +207,7 @@ in
         ctrl-alt-cmd-w = 'layout tiles accordion'
         ctrl-alt-cmd-p = 'layout floating tiling'
         ctrl-alt-cmd-b = 'flatten-workspace-tree'
+        ctrl-alt-cmd-c = 'exec-and-forget ${aerospace-center-toggle}/bin/aerospace-center-toggle'
         ctrl-alt-cmd-minus = 'resize smart -50'
         ctrl-alt-cmd-equal = 'resize smart +50'
         ctrl-alt-cmd-0 = 'balance-sizes'
