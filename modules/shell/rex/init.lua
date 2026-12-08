@@ -9,11 +9,10 @@ rex.action{
 
 rex.bind("alt+cmd+o", "client.navigate.back")
 rex.bind("alt+cmd+i", "client.navigate.forward")
-rex.bind("shift+cmd+a", "pane.view_activity")
+rex.bind("cmd+a", "pane.view_activity")
 rex.bind("f2", "client.tab.rename")
 rex.bind("shift+f2", "session.rename")
 
-rex.bind("cmd+a", "pane.select_all")
 rex.bind("cmd+c", "pane.copy")
 rex.bind("cmd+v", "pane.paste")
 
