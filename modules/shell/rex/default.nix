@@ -69,6 +69,7 @@ in
 
     targets.darwin.defaults = lib.mkIf pkgs.stdenv.isDarwin {
       "com.superlogical.rex" = {
+        "rex.agents.names-sessions" = false;
         "Workspace.hiddenPaneButtons" = [
           "close"
           "float"
