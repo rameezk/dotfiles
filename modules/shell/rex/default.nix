@@ -1,4 +1,9 @@
-{ lib, config, ... }:
+{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.terminal.rex;
@@ -61,6 +66,19 @@ in
         fi
       ''
     );
+
+    targets.darwin.defaults = lib.mkIf pkgs.stdenv.isDarwin {
+      "com.superlogical.rex" = {
+        "Workspace.hiddenPaneButtons" = [
+          "close"
+          "float"
+          "minimize"
+          "splitDown"
+          "splitRight"
+          "zoom"
+        ];
+      };
+    };
 
     programs.fish.interactiveShellInit = lib.mkAfter ''
       if set -q REX_BIN_DIR
