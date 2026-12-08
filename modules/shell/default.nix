@@ -12,7 +12,6 @@
     ./wezterm
     ./rex
     ./starship
-    ./herdr
   ];
 
   options = {

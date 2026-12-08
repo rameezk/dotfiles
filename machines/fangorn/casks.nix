@@ -15,7 +15,6 @@
   "hammerspoon"
   "handy"
   "helium-browser"
-  "herdr-app"
   "intellij-idea"
   "jabra-direct"
   "karabiner-elements"

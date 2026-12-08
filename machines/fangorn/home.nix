@@ -68,7 +68,6 @@
   ai.pi.enable = true;
   ai.claude-skills.docx.enable = false;
   ai.claude-skills.drawio.enable = false;
-  ai.claude-skills.herdr.enable = true;
   ai.claude-skills.mermaid.enable = false;
 
   macos.alfred.enable = true;
@@ -79,10 +78,6 @@
   fonts.enable = true;
 
   shell.enable = true;
-
-  herdr.enable = true;
-
-  herdr.app.enable = true;
 
   editor = {
     neovim.enable = true;

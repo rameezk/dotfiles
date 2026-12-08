@@ -1,5 +1,5 @@
 rex.action{
-  name = "herdr_new_tab_and_rename",
+  name = "new_tab_and_rename",
   title = "New Tab and Rename",
   run = function(ctx, args)
     rex.client.queue("client.tab.new", {})
@@ -40,7 +40,7 @@ rex.bind("ctrl+b>v", "pane.split", { direction = "right" })
 rex.bind("ctrl+b>-", "pane.split", { direction = "down" })
 rex.bind("ctrl+b>x", "pane.close")
 rex.bind("ctrl+b>z", "pane.zoom")
-rex.bind("ctrl+b>c", "herdr_new_tab_and_rename")
+rex.bind("ctrl+b>c", "new_tab_and_rename")
 rex.bind("ctrl+b>n", "client.tab.next")
 rex.bind("ctrl+b>shift+t", "client.tab.rename")
 rex.bind("ctrl+b>shift+x", "client.tab.close")

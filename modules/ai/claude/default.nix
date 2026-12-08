@@ -67,11 +67,6 @@ in
         source = ./keybindings.json;
       }))
       {
-        ".claude/hooks/herdr-subagents.sh" = {
-          source = ./herdr-subagents.sh;
-          force = true;
-        };
-
         ".claude/statusline-command.sh" = {
           source = ./statusline-command.sh;
           force = true;
