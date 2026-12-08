@@ -23,7 +23,9 @@ let
     fi
     mkdir -p "$claudeDir"
     claudeSettingsTmp="$(mktemp "$claudeDir/.settings.json.XXXXXX")"
-    if printf '%s' "$claudeSettingsCurrent" | ${jq} -s '.[0] * .[1] * .[2]' - ${cfg.managedSettings} ${pluginSettings} > "$claudeSettingsTmp"; then
+    if printf '%s' "$claudeSettingsCurrent" | ${jq} -s 'reduce .[] as $layer ({}; . * $layer)' - ${
+      lib.escapeShellArgs ([ cfg.managedSettings ] ++ cfg.extraManagedSettings ++ [ pluginSettings ])
+    } > "$claudeSettingsTmp"; then
       if ! cmp -s "$claudeSettingsTmp" "$claudeSettings"; then
         run chmod 644 "$claudeSettingsTmp"
         run mv "$claudeSettingsTmp" "$claudeSettings"
@@ -53,6 +55,18 @@ in
       default = ./settings.json;
       description = "JSON file whose keys are deep-merged over each config directory's settings.json on activation. Keys not listed here stay under Claude Code's control.";
     };
+
+    extraManagedSettings = lib.mkOption {
+      type = lib.types.listOf lib.types.path;
+      default = [ ];
+      description = "Further JSON files deep-merged after managedSettings, in order, letting other modules contribute settings such as hooks.";
+    };
+
+    statusLineExtra = lib.mkOption {
+      type = lib.types.lines;
+      default = "";
+      description = "Shell appended to the status line script. It runs with the status line JSON in $input.";
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -68,7 +82,9 @@ in
       }))
       {
         ".claude/statusline-command.sh" = {
-          source = ./statusline-command.sh;
+          source = pkgs.writeText "statusline-command.sh" (
+            builtins.readFile ./statusline-command.sh + cfg.statusLineExtra
+          );
           force = true;
         };
       }
