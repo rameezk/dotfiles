@@ -58,40 +58,65 @@ local function urls(text)
   return out
 end
 
+local function host(url)
+  return url:match("^https?://([^/%?#]+)") or url
+end
+
 local function open(url)
   rex.client.queue("client.url.open", { url = url })
 end
 
+local function copy(url)
+  local r, err = rex.exec({ "pbcopy" }, { stdin = url })
+  if r == nil or not r.ok then
+    fail(err or "Could not copy the link")
+  end
+end
+
+local function pick(options)
+  local choice, why, detail = rex.ui.pick(options)
+  if choice == nil then
+    if why == "failed" or why == "unsupported" then
+      fail(detail or why)
+    end
+    return nil
+  end
+  return type(choice) == "table" and (choice.id or choice.text) or choice
+end
+
 rex.action{
   name = "links_open",
-  title = "Open Link…",
+  title = "Links…",
   category = "Terminal",
-  keywords = "url link open browser hint",
+  keywords = "url link open copy browser hint",
   run = function(ctx)
     local list = urls(screen_text(ctx))
     if #list == 0 then
       fail("No links in this pane")
     end
-    if #list == 1 then
-      open(list[1])
-      return
-    end
     local items = {}
     for _, url in ipairs(list) do
-      items[#items + 1] = { id = url, title = url }
+      items[#items + 1] = { id = url, title = url, subtitle = host(url), icon = "link" }
     end
-    local choice, why, detail = rex.ui.pick{
-      title = "Open link",
+    local url = pick{
+      title = "Links in this pane",
       placeholder = "Filter links",
-      confirm = "Open",
       items = items,
     }
-    if choice == nil then
-      if why == "failed" or why == "unsupported" then
-        fail(detail or why)
-      end
+    if url == nil then
       return
     end
-    open(type(choice) == "table" and (choice.id or choice.text) or choice)
+    local action = pick{
+      title = url,
+      items = {
+        { id = "open", title = "Open", subtitle = "In the browser" },
+        { id = "copy", title = "Copy", subtitle = "To the clipboard" },
+      },
+    }
+    if action == "open" then
+      open(url)
+    elseif action == "copy" then
+      copy(url)
+    end
   end,
 }
