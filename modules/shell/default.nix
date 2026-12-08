@@ -90,7 +90,7 @@
 
     fish.enable = true;
     tmux.enable = true;
-    terminal.wezterm.enable = true;
+    terminal.wezterm.enable = false;
     terminal.rex.enable = true;
     prompt.starship.enable = true;
 

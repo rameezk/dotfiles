@@ -233,7 +233,7 @@ in
         n = ['exec-and-forget open -a Obsidian', 'mode main']
         o = ['exec-and-forget open -a "Microsoft Outlook"', 'mode main']
         s = ['exec-and-forget open -a Slack', 'mode main']
-        t = ['exec-and-forget open -a WezTerm', 'mode main']
+        t = ['exec-and-forget open -a Rex', 'mode main']
         esc = 'mode main'
 
         [mode.browser.binding]
