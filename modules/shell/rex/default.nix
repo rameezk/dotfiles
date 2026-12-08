@@ -57,10 +57,10 @@ in
     home.activation.rexAgentSkill = lib.hm.dag.entryAfter [ "claudeSettings" ] (
       ''
         if [ -x ${rexBin} ]; then
-          run ${rexBin} skill setup > /dev/null
+          run ${rexBin} skill setup --session-naming=false > /dev/null
       ''
       + lib.concatMapStrings (dir: ''
-        run env CLAUDE_CONFIG_DIR="$HOME/${dir}" ${rexBin} skill setup --agent claude > /dev/null
+        run env CLAUDE_CONFIG_DIR="$HOME/${dir}" ${rexBin} skill setup --agent claude --session-naming=false > /dev/null
       '') (lib.remove ".claude" config.ai.claude.configDirs)
       + ''
         fi
