@@ -141,6 +141,8 @@
       enableFishIntegration = true;
     };
 
+    home.file.".hushlogin".text = "";
+
     home.file.".ripgreprc".text = ''
       --hidden
       --glob=!.git/*
