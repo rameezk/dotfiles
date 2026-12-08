@@ -79,6 +79,10 @@
 
   shell.enable = true;
 
+  herdr.enable = false;
+
+  herdr.app.enable = false;
+
   editor = {
     neovim.enable = true;
     jetbrains-vim-mode.enable = true;

@@ -104,6 +104,27 @@ in
       ];
 
       xdg.configFile."herdr/config.toml".source = config.lib.file.mkOutOfStoreSymlink cfg.configPath;
+
+      programs.fish.shellInit = lib.mkBefore ''
+        if test "$HERDR_ENV" = 1
+          set -gx MC_SID herdr
+        end
+      '';
+    })
+
+    (lib.mkIf (cfg.enable && config.ai.claude.enable) {
+      ai.claude.extraManagedSettings = [ ./claude-settings.json ];
+
+      ai.claude.statusLineExtra = builtins.readFile ./claude-statusline.sh;
+
+      home.file.".claude/hooks/herdr-subagents.sh" = {
+        source = ./claude-subagents.sh;
+        force = true;
+      };
+    })
+
+    (lib.mkIf (cfg.enable && config.ai.pi.enable) {
+      home.file.".pi/agent/extensions/herdr-fuel.ts".source = ./pi-fuel.ts;
     })
 
     (lib.mkIf cfg.app.enable {

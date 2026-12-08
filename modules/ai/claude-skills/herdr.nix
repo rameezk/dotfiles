@@ -9,7 +9,9 @@ let
 in
 {
   options.ai.claude-skills.herdr = {
-    enable = lib.mkEnableOption "Claude Code herdr skill (from herdrdev/herdr)";
+    enable = lib.mkEnableOption "Claude Code herdr skill (from herdrdev/herdr)" // {
+      default = config.herdr.enable;
+    };
   };
 
   config = lib.mkIf cfg.enable {
