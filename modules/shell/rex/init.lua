@@ -1,3 +1,5 @@
+require("worktree")
+
 rex.action{
   name = "new_tab_and_rename",
   title = "New Tab and Rename",
@@ -43,6 +45,8 @@ rex.bind("ctrl+b>z", "pane.zoom")
 rex.bind("ctrl+b>c", "new_tab_and_rename")
 rex.bind("ctrl+b>n", "client.tab.next")
 rex.bind("ctrl+b>shift+t", "client.tab.rename")
+rex.bind("ctrl+b>shift+g", "worktree_new")
+rex.bind("ctrl+b>w", "worktree_branches")
 rex.bind("ctrl+b>shift+x", "client.tab.close")
 rex.bind("ctrl+b>shift+n", "session.new")
 rex.bind("ctrl+b>shift+w", "session.rename")

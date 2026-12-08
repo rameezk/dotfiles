@@ -3,16 +3,20 @@
 let
   cfg = config.terminal.rex;
   rexBin = "/opt/homebrew/bin/rex";
+  luaFiles = [
+    "init.lua"
+    "worktree.lua"
+  ];
 in
 {
 
   options.terminal.rex = {
     enable = lib.mkEnableOption "enable rex";
 
-    configPath = lib.mkOption {
+    configDir = lib.mkOption {
       type = lib.types.str;
-      default = "${config.home.homeDirectory}/.config/dotfiles/modules/shell/rex/init.lua";
-      description = "Absolute path to the live init.lua symlinked into ~/.config/rex.";
+      default = "${config.home.homeDirectory}/.config/dotfiles/modules/shell/rex";
+      description = "Absolute path to the live directory whose Lua files are symlinked into ~/.config/rex.";
     };
   };
 
@@ -36,7 +40,14 @@ in
       }
     ];
 
-    xdg.configFile."rex/init.lua".source = config.lib.file.mkOutOfStoreSymlink cfg.configPath;
+    xdg.configFile = lib.listToAttrs (
+      map (
+        file:
+        lib.nameValuePair "rex/${file}" {
+          source = config.lib.file.mkOutOfStoreSymlink "${cfg.configDir}/${file}";
+        }
+      ) luaFiles
+    );
 
     home.activation.rexAgentSkill = lib.hm.dag.entryAfter [ "claudeSettings" ] (
       ''
