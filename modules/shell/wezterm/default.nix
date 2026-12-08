@@ -9,8 +9,8 @@ in
     enable = lib.mkEnableOption "enable wezterm";
   };
 
-  config.xdg.configFile."wezterm/wezterm.lua".text =
-    lib.mkIf cfg.enable # lua
+  config = lib.mkIf cfg.enable {
+    xdg.configFile."wezterm/wezterm.lua".text = # lua
       ''
         local wezterm = require 'wezterm'
         local config = wezterm.config_builder()
@@ -78,5 +78,5 @@ in
 
         return config
       '';
-
+  };
 }
