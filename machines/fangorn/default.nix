@@ -13,7 +13,6 @@ let
 in
 {
   imports = [
-    ./linux-builder.nix
     ./edoras-builder.nix
   ];
 

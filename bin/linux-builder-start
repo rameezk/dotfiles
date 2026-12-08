@@ -1,3 +1,0 @@
-#!/usr/bin/env fish
-
-sudo launchctl bootstrap system /Library/LaunchDaemons/org.nixos.linux-builder.plist
