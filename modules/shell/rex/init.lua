@@ -1,4 +1,5 @@
 require("worktree")
+require("links")
 
 rex.action{
   name = "new_tab_and_rename",
@@ -52,6 +53,7 @@ rex.bind("ctrl+b>shift+n", "session.new")
 rex.bind("ctrl+b>shift+w", "session.rename")
 rex.bind("ctrl+b>shift+d", "session.close")
 rex.bind("ctrl+b>/", "client.find.open")
+rex.bind("ctrl+b>f", "links_open")
 rex.bind("ctrl+b>[", "pane.copy_mode.enter")
 rex.bind("ctrl+b>1", "client.tab.goto", { index = 1 })
 rex.bind("ctrl+b>2", "client.tab.goto", { index = 2 })

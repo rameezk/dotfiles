@@ -11,6 +11,7 @@ let
   luaFiles = [
     "init.lua"
     "worktree.lua"
+    "links.lua"
   ];
 in
 {
