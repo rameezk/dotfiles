@@ -18,7 +18,7 @@ in
     home.file =
       lib.genAttrs (map (dir: "${dir}/skills/agent-browser") config.ai.claude.configDirs)
         (_: {
-          source = "${pkgs.agent-browser}/skills/agent-browser";
+          source = ./agent-browser;
         });
 
     verify.checks = [
