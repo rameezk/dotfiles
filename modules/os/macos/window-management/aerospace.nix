@@ -132,6 +132,12 @@ in
       aerospace-center-toggle
     ];
 
+    xdg.configFile."aerospace/aerospace.toml".onChange = ''
+      if /usr/bin/pgrep -xq AeroSpace; then
+        /opt/homebrew/bin/aerospace reload-config || true
+      fi
+    '';
+
     xdg.configFile."aerospace/aerospace.toml".text = # toml
       ''
         config-version = 2
