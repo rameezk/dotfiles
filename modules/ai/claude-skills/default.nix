@@ -1,6 +1,7 @@
 { lib, ... }:
 {
   imports = [
+    ./agent-browser.nix
     ./docx.nix
     ./drawio.nix
     ./herdr.nix

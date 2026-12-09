@@ -66,6 +66,7 @@
     ".claude-work"
   ];
   ai.pi.enable = true;
+  ai.claude-skills.agent-browser.enable = true;
   ai.claude-skills.docx.enable = false;
   ai.claude-skills.drawio.enable = false;
   ai.claude-skills.mermaid.enable = false;
