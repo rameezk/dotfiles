@@ -21,6 +21,8 @@ This is a NixOS/Nix Darwin configuration repository using Home Manager and Nix F
 ./bin/collect-garbage
 ```
 
+`./bin/switch`, `./bin/upgrade` and `./bin/rollback` run `sudo`. Run them anyway when needed: sudo is authenticated with Touch ID, so the user just gets a fingerprint prompt to approve.
+
 ### Development Environment
 ```bash
 # Enter development shell with necessary tools
