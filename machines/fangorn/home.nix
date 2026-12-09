@@ -1,4 +1,9 @@
-{ inputs, pkgs, ... }:
+{
+  inputs,
+  pkgs,
+  config,
+  ...
+}:
 
 {
   imports = [
@@ -65,6 +70,13 @@
     ".claude"
     ".claude-work"
   ];
+  ai.claude.mcpServers = {
+    forge = {
+      type = "stdio";
+      command = "${config.home.profileDirectory}/bin/forge-mcp";
+      configDirs = [ ".claude" ];
+    };
+  };
   ai.pi.enable = true;
   ai.claude-skills.agent-browser.enable = true;
   ai.claude-skills.docx.enable = false;

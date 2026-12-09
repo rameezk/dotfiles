@@ -7,6 +7,36 @@
 let
   cfg = config.ai.claude;
   jq = lib.getExe pkgs.jq;
+  json = pkgs.formats.json { };
+
+  stateFile = dir: if dir == ".claude" then "$HOME/.claude.json" else "$HOME/${dir}/.claude.json";
+
+  mcpServersFor =
+    dir:
+    json.generate "claude-mcp-servers.json" (
+      lib.mapAttrs (_: server: removeAttrs server [ "configDirs" ]) (
+        lib.filterAttrs (_: server: lib.elem dir server.configDirs) cfg.mcpServers
+      )
+    );
+
+  mergeMcpServers = dir: ''
+    claudeState="${stateFile dir}"
+    claudeStateCurrent='{}'
+    if [ -s "$claudeState" ]; then
+      claudeStateCurrent="$(cat "$claudeState")"
+    fi
+    mkdir -p "$(dirname "$claudeState")"
+    claudeStateTmp="$(mktemp "$claudeState.XXXXXX")"
+    if printf '%s' "$claudeStateCurrent" | ${jq} --slurpfile servers ${mcpServersFor dir} '.mcpServers = $servers[0]' > "$claudeStateTmp"; then
+      if ! cmp -s "$claudeStateTmp" "$claudeState"; then
+        run chmod 600 "$claudeStateTmp"
+        run mv "$claudeStateTmp" "$claudeState"
+      fi
+    else
+      warnEcho "Could not set managed MCP servers in $claudeState; leaving it unchanged"
+    fi
+    rm -f "$claudeStateTmp"
+  '';
 
   mergeSettings = dir: ''
     claudeDir="$HOME/${dir}"
@@ -56,6 +86,30 @@ in
       description = "Further JSON files deep-merged after managedSettings, in order, letting other modules contribute settings such as hooks.";
     };
 
+    mcpServers = lib.mkOption {
+      type = lib.types.attrsOf (
+        lib.types.submodule {
+          freeformType = json.type;
+          options.configDirs = lib.mkOption {
+            type = lib.types.listOf lib.types.str;
+            default = cfg.configDirs;
+            defaultText = lib.literalExpression "config.ai.claude.configDirs";
+            description = "Config directories whose Claude Code gets this server. The other attributes are the server's definition, as in `claude mcp add-json`.";
+          };
+        }
+      );
+      default = { };
+      example = lib.literalExpression ''
+        {
+          context7 = {
+            type = "stdio";
+            command = lib.getExe pkgs.context7-mcp;
+          };
+        }
+      '';
+      description = "User-scope MCP servers. On activation they replace the mcpServers of each config directory's state file, so servers added with `claude mcp add -s user` are removed. Project-scope servers are not touched.";
+    };
+
     statusLineExtra = lib.mkOption {
       type = lib.types.lines;
       default = "";
@@ -86,6 +140,10 @@ in
 
     home.activation.claudeSettings = lib.hm.dag.entryAfter [ "linkGeneration" ] (
       lib.concatMapStrings mergeSettings cfg.configDirs
+    );
+
+    home.activation.claudeMcpServers = lib.hm.dag.entryAfter [ "linkGeneration" ] (
+      lib.concatMapStrings mergeMcpServers cfg.configDirs
     );
   };
 }
