@@ -536,11 +536,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1796736822,
-        "narHash": "sha256-OUHGQQ5FE07nsY+upw6/BnMP34L9ZD+rnTUhkRLR7HE=",
+        "lastModified": 1796801754,
+        "narHash": "sha256-8KC4ZfSQdycnnLwuqDryzoekmivZYfq8d9p3qaYKdM8=",
         "ref": "refs/heads/main",
-        "rev": "5ffbc12cbd1a9863d011cf74a7f0c9bcac049777",
-        "revCount": 51,
+        "rev": "9d423c6e7f4641fc435d539fa16026d082cc1e1b",
+        "revCount": 52,
         "type": "git",
         "url": "ssh://git@github.com/rameezk/jarvis.git"
       },
