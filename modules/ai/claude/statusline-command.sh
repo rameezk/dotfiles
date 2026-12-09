@@ -11,11 +11,22 @@ output_tokens=$(echo "$input" | jq -r '.context_window.total_output_tokens // 0'
 format_tokens() {
   local tokens=$1
   if [ "$tokens" -ge 1000 ]; then
-    printf "%.1fk" "$(echo "$tokens / 1000" | bc -l)"
+    LC_NUMERIC=C printf "%.1fk" "$(echo "$tokens / 1000" | bc -l)"
   else
     printf "%d" "$tokens"
   fi
 }
+
+config_dir="${CLAUDE_CONFIG_DIR%/}"
+config_dir="${config_dir:-$HOME/.claude}"
+case "$config_dir" in
+  "$HOME/.claude") profile="PERSONAL" profile_color="34" ;;
+  "$HOME/.claude-work") profile="WORK" profile_color="33" ;;
+  *)
+    profile=$(basename "$config_dir" | sed 's/^\.//' | tr '[:lower:]' '[:upper:]')
+    profile_color="35"
+    ;;
+esac
 
 parts=("$model")
 
@@ -41,4 +52,4 @@ for part in "${parts[@]}"; do
   fi
 done
 
-printf "\033[2m%s\033[0m" "$output"
+printf "\033[1;%sm%s\033[0m \033[2m| %s\033[0m" "$profile_color" "$profile" "$output"

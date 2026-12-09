@@ -8,12 +8,6 @@ let
   cfg = config.ai.claude;
   jq = lib.getExe pkgs.jq;
 
-  pluginSettings = pkgs.writeText "claude-plugin-settings.json" (
-    builtins.toJSON {
-      env.CLAUDE_CODE_PLUGIN_DIRS = "${./mods/profile-band}";
-    }
-  );
-
   mergeSettings = dir: ''
     claudeDir="$HOME/${dir}"
     claudeSettings="$claudeDir/settings.json"
@@ -24,7 +18,7 @@ let
     mkdir -p "$claudeDir"
     claudeSettingsTmp="$(mktemp "$claudeDir/.settings.json.XXXXXX")"
     if printf '%s' "$claudeSettingsCurrent" | ${jq} -s 'reduce .[] as $layer ({}; . * $layer)' - ${
-      lib.escapeShellArgs ([ cfg.managedSettings ] ++ cfg.extraManagedSettings ++ [ pluginSettings ])
+      lib.escapeShellArgs ([ cfg.managedSettings ] ++ cfg.extraManagedSettings)
     } > "$claudeSettingsTmp"; then
       if ! cmp -s "$claudeSettingsTmp" "$claudeSettings"; then
         run chmod 644 "$claudeSettingsTmp"
