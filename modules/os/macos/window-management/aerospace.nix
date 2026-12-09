@@ -73,7 +73,7 @@ let
     if [ -z "$dir" ]; then
       dir="$name"
     fi
-    exec "/Applications/Helium.app/Contents/MacOS/Helium" --profile-directory="$dir"
+    exec /usr/bin/open -n -a /Applications/Helium.app --args --profile-directory="$dir"
   '';
 
   aerospace-center-toggle = pkgs.writeShellScriptBin "aerospace-center-toggle" ''
