@@ -15,5 +15,4 @@
 - Apply that same high standard to engineering excellence: lint, test failures, and test flakiness.
   If you see one, even if it is not caused by what you are working on right now, still get it fixed.
 - Before using "dynamic workflows", "ultra code" or any harness feature that immediately spawns a large swarm of subagents, always explain the tradeoffs and ask the user for explicit approval.
-- Use the gradle mcp for all gradle commands
 - Never write code comments. No `//`, `#`, `--`, `/* */`, section headers, or explanatory inline notes - leave them out entirely. This overrides any default that says "comment when the why is non-obvious." If something genuinely needs explanation, put it in the PR description or commit message, not the code. Variable/output `description` attributes and docstrings on public APIs are not comments and are fine.
