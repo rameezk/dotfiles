@@ -411,3 +411,44 @@ rex.action{
     end
   end,
 }
+
+rex.action{
+  name = "hunk_diff",
+  title = "Diff in Hunk",
+  category = "Git",
+  keywords = "git diff hunk changes review",
+  run = function(ctx)
+    local r = repo(ctx)
+    local path = r.current
+    if #r.worktrees > 1 then
+      local items = {}
+      local function add(w)
+        items[#items + 1] = {
+          id = w.path,
+          title = w.branch or (w.detached and "(detached)" or base(w.path)),
+          subtitle = w.path,
+          icon = "folder",
+          detail = w.path == r.current and "current worktree" or (dirty(w.path) and "uncommitted changes" or "clean"),
+        }
+      end
+      for _, w in ipairs(r.worktrees) do
+        if w.path == r.current then
+          add(w)
+        end
+      end
+      for _, w in ipairs(r.worktrees) do
+        if w.path ~= r.current then
+          add(w)
+        end
+      end
+      path = pick{ title = "Diff which worktree?", placeholder = "Filter worktrees", items = items }
+      if path == nil then
+        return
+      end
+      if type(path) == "table" then
+        path = path.id
+      end
+    end
+    hunk(ctx, path, { "diff", "--watch" })
+  end,
+}
