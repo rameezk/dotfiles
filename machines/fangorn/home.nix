@@ -9,6 +9,7 @@
   imports = [
     ../../modules
     inputs.jarvis.homeManagerModules.default
+    inputs.hud.homeManagerModules.default
     inputs.forge.homeManagerModules.default
   ];
 
@@ -161,6 +162,8 @@
     inputs.jarvis.packages.${pkgs.stdenv.hostPlatform.system}.jarvis-digital-garden
     inputs.jarvis.packages.${pkgs.stdenv.hostPlatform.system}.jarvis-calendar
   ];
+
+  services.hud.enable = true;
 
   programs.jarvis.calendar = {
     enable = true;
