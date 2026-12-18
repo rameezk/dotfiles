@@ -278,6 +278,10 @@ in
         [[on-window-detected]]
         if.app-id = 'net.imput.helium'
         run = 'layout tiling'
+
+        [[on-window-detected]]
+        if.app-id = 'dev.rameezkhan.hud'
+        run = 'move-node-to-workspace 8'
       '';
   };
 }
