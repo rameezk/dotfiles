@@ -163,7 +163,10 @@
     inputs.jarvis.packages.${pkgs.stdenv.hostPlatform.system}.jarvis-calendar
   ];
 
-  services.hud.enable = true;
+  services.hud = {
+    enable = true;
+    app.enable = true;
+  };
 
   programs.jarvis.calendar = {
     enable = true;
