@@ -190,9 +190,6 @@
   xdg.configFile."mdmarks/config.toml".text = ''
     store = "/Users/rameezk/DigitalGarden/bookmarks"
     default_space = "personal"
-    reuse_tab_prefixes = [
-      "https://github.com/orgs/EqualExperts/projects/17",
-    ]
 
     [spaces.personal]
     browser = "Helium"
