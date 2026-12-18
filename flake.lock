@@ -601,11 +601,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797511268,
-        "narHash": "sha256-nL5OabCPtoh+NnUUrnWcKDrCX8vwZn1E7DYEQzlYkBc=",
+        "lastModified": 1797580137,
+        "narHash": "sha256-aJCgw1lOzREgPHiZqs0h8EgCP9IFjEFRWVaU4PV2ONI=",
         "owner": "rameezk",
         "repo": "mdmarks",
-        "rev": "a0360beda4f3f6370e182de650feadabf2949d28",
+        "rev": "a95c7990b677a2bfc4285ca27dc99bb760e1acc8",
         "type": "github"
       },
       "original": {
