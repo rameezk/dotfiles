@@ -11,6 +11,7 @@
   "tui": "fullscreen",
   "alwaysThinkingEnabled": true,
   "autoMemoryEnabled": false,
+  "autoCompactWindow": 1000000,
   "agentPushNotifEnabled": true,
   "skipDangerousModePermissionPrompt": true,
   "skipAutoPermissionPrompt": true,
