@@ -533,11 +533,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797605575,
-        "narHash": "sha256-+Md1C9w4Mes2T6s9L7Hl/Or+d4y+w8eqUZrv2jDIKeQ=",
+        "lastModified": 1797838769,
+        "narHash": "sha256-/hyd0GZ7iVIXQv7+RPgNKvf7yOuWh3przHPLwAyjSUw=",
         "ref": "refs/heads/main",
-        "rev": "8e9177bf1e5ac4d65f00dd9b82f0a6d7f275b04d",
-        "revCount": 36,
+        "rev": "6e71046e48c99227d211dd823d135518446159f3",
+        "revCount": 37,
         "type": "git",
         "url": "ssh://git@github.com/rameezk/hud.git"
       },
