@@ -89,6 +89,9 @@
   macos.karabiner.enable = true;
   macos.window-management.aerospace.enable = true;
 
+  targets.darwin.linkApps.enable = false;
+  targets.darwin.copyApps.enable = true;
+
   fonts.enable = true;
 
   shell.enable = true;
