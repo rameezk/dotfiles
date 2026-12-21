@@ -44,7 +44,6 @@ in
   # system.configurationRevision = self.rev or self.dirtyRev or null;
 
   # enable touchID for sudo
-  security.pam.enableSudoTouchIdAuth = true;
   environment = {
     etc."pam.d/sudo_local".text = ''
       # Managed by Nix Darwin

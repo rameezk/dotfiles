@@ -84,7 +84,6 @@ in
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl";
 
   # enable touchID for sudo
-  security.pam.services.sudo_local.touchIdAuth = true;
   environment = {
     etc."pam.d/sudo_local".text = ''
       # Managed by Nix Darwin
