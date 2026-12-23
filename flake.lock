@@ -533,11 +533,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797938689,
-        "narHash": "sha256-/qYVfRAQHPeXlompkpJ5xscp1Fe1z0eQx5oEZzNrRJo=",
+        "lastModified": 1798033850,
+        "narHash": "sha256-RCbiNxtPt5TknOEoXky0w6GhTYiZxduE+mSs1jLVzPQ=",
         "ref": "refs/heads/main",
-        "rev": "cf91d54fc43b61c4c4154c00c996d4e25baac9aa",
-        "revCount": 47,
+        "rev": "d825c81cf2db997ab2e2e975dbffde5c2f9b0c93",
+        "revCount": 51,
         "type": "git",
         "url": "ssh://git@github.com/rameezk/hud.git"
       },
@@ -637,11 +637,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1726664662,
-        "narHash": "sha256-DMsHJKi6IIGBgQI2ZZh9Xx/1VyUj+RdLrAPF+UcEldM=",
+        "lastModified": 1798033825,
+        "narHash": "sha256-NqK/hwkdOA9FZIefkn0p2W7z3J0AIxLI2pz4MUb2ujM=",
         "ref": "refs/heads/main",
-        "rev": "3095e10b58c11810aabe963c27365660a393347d",
-        "revCount": 5,
+        "rev": "d8f227896adb06124a9f96e38703cf45c33b7524",
+        "revCount": 7,
         "type": "git",
         "url": "ssh://git@github.com/rameezk/nix-secrets.git"
       },

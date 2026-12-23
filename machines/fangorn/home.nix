@@ -31,6 +31,7 @@
       "private_keys/gpg/rameezk" = {
         path = "/Users/rameezk/.config/gpg/rameezk_private.gpg";
       };
+      "hud/mail-address" = { };
     };
   };
 
@@ -170,6 +171,11 @@
   services.hud = {
     enable = true;
     app.enable = true;
+    claude.command = "/Users/rameezk/.local/bin/claude";
+    jarvisMail = {
+      address = "edoras:8601";
+      userAddressFile = config.sops.secrets."hud/mail-address".path;
+    };
   };
 
   programs.jarvis.calendar = {
