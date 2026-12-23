@@ -546,6 +546,22 @@
         "url": "ssh://git@github.com/rameezk/hud.git"
       }
     },
+    "humanizer-skill": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797724065,
+        "narHash": "sha256-LkiE6+WiOdE63mXAQ8EtwQYUcwnTrd+umYNxEWCXtfU=",
+        "owner": "blader",
+        "repo": "humanizer",
+        "rev": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "blader",
+        "repo": "humanizer",
+        "type": "github"
+      }
+    },
     "jarvis": {
       "inputs": {
         "home-manager": [
@@ -968,6 +984,7 @@
         "homebrew-core": "homebrew-core",
         "homebrew-nikitabobko-tap": "homebrew-nikitabobko-tap",
         "hud": "hud",
+        "humanizer-skill": "humanizer-skill",
         "jarvis": "jarvis",
         "llm-agents": "llm-agents",
         "mdmarks": "mdmarks",

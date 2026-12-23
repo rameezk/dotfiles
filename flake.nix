@@ -124,6 +124,11 @@
       flake = false;
     };
 
+    humanizer-skill = {
+      url = "github:blader/humanizer";
+      flake = false;
+    };
+
     forge.url = "github:rameezk/forge";
   };
 

@@ -5,6 +5,7 @@
     ./docx.nix
     ./drawio.nix
     ./herdr.nix
+    ./humanizer.nix
     ./mermaid.nix
   ];
 

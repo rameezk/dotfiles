@@ -6,6 +6,7 @@ dependencies each skill needs. Skill sources currently wired up:
 - [`anthropics/skills`](https://github.com/anthropics/skills) — flake input `claude-skills`
 - [`jgraph/drawio-mcp`](https://github.com/jgraph/drawio-mcp) — flake input `drawio-skill`
 - [`herdrdev/herdr`](https://github.com/herdrdev/herdr) — flake input `herdr-skill`
+- [`blader/humanizer`](https://github.com/blader/humanizer) - flake input `humanizer-skill`
 - Local `modules/ai/claude-skills/mermaid/` — custom skill, no external source
 
 Skills are symlinked into `~/.claude/skills/<name>` (Nix store path,
@@ -66,6 +67,17 @@ which provides the `herdr` CLI. The skill only activates meaningfully when Claud
 launched from inside a herdr pane, where `HERDR_ENV=1` and the local herdr
 socket are available.
 
+### humanizer (`humanizer.nix`)
+
+Rewrites AI-sounding prose so it reads like the writer without changing what
+it says.
+
+Pulls in:
+- The root `SKILL.md` from `blader/humanizer` (upstream excludes `skills/` from
+  the GitHub archives that flake inputs fetch)
+
+No system packages or casks needed.
+
 ### mermaid (`mermaid.nix`)
 
 Generates `.mmd` mermaid source files and renders them to SVG/PNG/PDF using
@@ -101,6 +113,7 @@ rm -rf ~/.claude/skills/docx
 nix flake update claude-skills   # anthropics/skills (docx, etc.)
 nix flake update drawio-skill    # jgraph/drawio-mcp (drawio)
 nix flake update herdr-skill     # herdrdev/herdr (herdr)
+nix flake update humanizer-skill # blader/humanizer (humanizer)
 ./bin/switch
 ```
 
