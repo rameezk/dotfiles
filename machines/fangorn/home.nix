@@ -172,6 +172,7 @@
     enable = true;
     app.enable = true;
     claude.command = "/Users/rameezk/.local/bin/claude";
+    forge.address = config.programs.forge-mcp.boxAddress;
     jarvisMail = {
       address = "edoras:8601";
       userAddressFile = config.sops.secrets."hud/mail-address".path;
