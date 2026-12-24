@@ -68,19 +68,14 @@ effort_meter() {
 }
 
 gauge() {
-  local percent=$1 width=$2 partials=("" ▏ ▎ ▍ ▌ ▋ ▊ ▉) eighths full partial color i
-  eighths=$(((percent * width * 8 + 50) / 100))
-  if [ "$percent" -gt 0 ] && [ "$eighths" -eq 0 ]; then
-    eighths=1
+  local percent=$1 width=$2 filled i
+  filled=$(((percent * width + 50) / 100))
+  if [ "$percent" -gt 0 ] && [ "$filled" -eq 0 ]; then
+    filled=1
   fi
-  full=$((eighths / 8))
-  partial=$((eighths % 8))
   for ((i = 0; i < width; i++)); do
-    color=$(heat_color $(((2 * i + 1) * 50 / width)))
-    if [ "$i" -lt "$full" ]; then
-      printf '\033[%sm█%s' "$color" "$reset"
-    elif [ "$i" -eq "$full" ] && [ "$partial" -gt 0 ]; then
-      printf '\033[%sm%s%s' "$color" "${partials[$partial]}" "$reset"
+    if [ "$i" -lt "$filled" ]; then
+      printf '\033[%sm█%s' "$(heat_color $(((2 * i + 1) * 50 / width)))" "$reset"
     else
       printf '%s░%s' "$dim" "$reset"
     fi
