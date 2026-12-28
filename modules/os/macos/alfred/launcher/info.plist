@@ -309,7 +309,7 @@
 			<dict>
 				<key>paths</key>
 				<array>
-					<string>/Applications/WezTerm.app</string>
+					<string>/Applications/Rex.app</string>
 				</array>
 				<key>toggle</key>
 				<false/>

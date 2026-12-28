@@ -63,7 +63,7 @@ system command:
 | Hyper + N | Obsidian |
 | Hyper + O | Microsoft Outlook |
 | Hyper + S | Slack |
-| Hyper + T | WezTerm |
+| Hyper + T | Rex |
 | Hyper + F14 | Start screensaver |
 
 - Source: `launcher/info.plist`
