@@ -28,7 +28,6 @@
   #   /opt/homebrew/Caskroom/mutedeck/*/MuteDeck-*-Installer.app
   "mutedeck"
   "obsidian"
-  "opensuperwhisper"
   "podman-desktop"
   "proton-mail"
   "proton-mail-bridge"
@@ -40,6 +39,5 @@
   "tailscale-app"
   "todoist-app"
   "visual-studio-code"
-  "wezterm"
   "zoom"
 ]

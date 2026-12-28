@@ -11,6 +11,5 @@
   "rameezk/tap/rex"
   "slack"
   "todoist"
-  "wezterm"
   "zoom"
 ]
