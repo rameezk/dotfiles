@@ -25,5 +25,51 @@
         "repo": "bgibb95/gibb-claude-mods"
       }
     }
+  },
+  "spinnerVerbs": {
+    "mode": "replace",
+    "verbs": [
+      "Sandwalking",
+      "Summoning Shai-Hulud",
+      "Riding the worm",
+      "Planting thumpers",
+      "Setting maker hooks",
+      "Sharpening the crysknife",
+      "Donning the stillsuit",
+      "Reclaiming water",
+      "Counting water rings",
+      "Gathering at the sietch",
+      "Watching for wormsign",
+      "Reading the dunes",
+      "Harvesting spice",
+      "Folding space",
+      "Consulting the Navigators",
+      "Drinking the Water of Life",
+      "Seeing with blue eyes",
+      "Using the Voice",
+      "Reciting the Litany",
+      "Facing the fear",
+      "Enduring the gom jabbar",
+      "Glimpsing the Golden Path",
+      "Walking the narrow path",
+      "Awakening the Kwisatz Haderach",
+      "Computing as a Mentat",
+      "Sipping sapho juice",
+      "Avoiding thinking machines",
+      "Plotting within plots",
+      "Feinting within feints",
+      "Activating shields",
+      "Piloting the ornithopter",
+      "Petitioning the Landsraad",
+      "Auditing CHOAM",
+      "Declaring kanly",
+      "Dodging hunter-seekers",
+      "Fulfilling what is written",
+      "Hailing the Lisan al Gaib",
+      "Letting the spice flow",
+      "Conquering the mind-killer",
+      "Awakening the sleeper",
+      "Blessing the Maker and His water"
+    ]
   }
 }
