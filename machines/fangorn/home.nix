@@ -8,7 +8,6 @@
 {
   imports = [
     ../../modules
-    inputs.jarvis.homeManagerModules.default
     inputs.hud.homeManagerModules.default
     inputs.forge.homeManagerModules.default
   ];
@@ -164,9 +163,6 @@
     socat
     inputs.mdmarks.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.jarvis.packages.${pkgs.stdenv.hostPlatform.system}.jarvis
-    inputs.jarvis.packages.${pkgs.stdenv.hostPlatform.system}.jarvis-mail
-    inputs.jarvis.packages.${pkgs.stdenv.hostPlatform.system}.jarvis-digital-garden
-    inputs.jarvis.packages.${pkgs.stdenv.hostPlatform.system}.jarvis-calendar
   ];
 
   services.hud = {
@@ -177,25 +173,6 @@
     jarvisMail = {
       address = "edoras:8601";
       userAddressFile = config.sops.secrets."hud/mail-address".path;
-    };
-  };
-
-  programs.jarvis.calendar = {
-    enable = true;
-    blockingCalendar = "Personal";
-  };
-
-  programs.jarvis.digitalGarden = {
-    enable = true;
-    vault = "/Users/rameezk/DigitalGarden";
-  };
-
-  programs.jarvis.mail = {
-    enable = true;
-    tlsFingerprint = "BE:88:19:4B:17:4E:21:D4:3A:5C:BC:DD:39:ED:98:C5:F8:3E:B0:73:F9:7A:65:D7:50:09:F0:44:06:2E:E4:88";
-    onepassword = {
-      usernameRef = "op://jarvis/Proton Mail Bridge/username";
-      passwordRef = "op://jarvis/Proton Mail Bridge/password";
     };
   };
 

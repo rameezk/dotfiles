@@ -30,7 +30,6 @@
   "obsidian"
   "podman-desktop"
   "proton-mail"
-  "proton-mail-bridge"
   "protonvpn"
   "readest"
   "rameezk/tap/rex"
