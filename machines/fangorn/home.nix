@@ -161,6 +161,7 @@
 
   # Packages
   home.packages = with pkgs; [
+    socat
     inputs.mdmarks.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.jarvis.packages.${pkgs.stdenv.hostPlatform.system}.jarvis
     inputs.jarvis.packages.${pkgs.stdenv.hostPlatform.system}.jarvis-mail
